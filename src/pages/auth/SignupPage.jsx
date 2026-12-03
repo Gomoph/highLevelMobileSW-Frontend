@@ -5,7 +5,7 @@ import { FiArrowLeft, FiChevronRight, FiSearch } from 'react-icons/fi';
 import './Auth.css';
 import './SignupPage.css';
 
-// const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+// const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://172.20.10.2:8080';
 
 // input 칸을 map()을 활용하여 동적으로 생성하기 위한 객체 배열
 const fields = [
@@ -150,7 +150,7 @@ export default function SignupPage({ onBack, onSignupSuccess = onBack }) {
     // api에 있는 데이터 확인
     try {
       const response = await fetch(
-        `http://localhost:8080/api/check-userid?userId=${encodeURIComponent(userId)}`,
+        `http://172.20.10.2:8080/api/check-userid?userId=${encodeURIComponent(userId)}`,
       );
 
       if (!response.ok) throw new Error('중복 확인 요청 실패');
@@ -243,7 +243,7 @@ export default function SignupPage({ onBack, onSignupSuccess = onBack }) {
       return;
     }
     try {
-      const response = await fetch(`http://localhost:8080/api/signup`, {
+      const response = await fetch(`http://172.20.10.2:8080/api/signup`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),

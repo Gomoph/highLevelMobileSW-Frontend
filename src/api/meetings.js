@@ -1,5 +1,5 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080';
+  import.meta.env.VITE_API_BASE_URL || 'http://172.20.10.2:8080';
 
 // 모임 등록
 export function getMeetingImageUrl(imageUrl) {
